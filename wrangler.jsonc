@@ -1,17 +1,4 @@
 {
-  "name": "shw-digital-site",
-  "compatibility_date": "2026-12-15",
-  "main": ".cloudflare/output/v1/workers/default/bundle/index.js",
-  "assets": {
-    "directory": ".cloudflare/output/v1/workers/default/assets",
-    "html_handling": "none",
-    "not_found_handling": "none",
-    "run_worker_first": [
-      "/*",
-      "!/_next/static/*",
-      "!/*/_next/static/*"
-    ]
-  },
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
