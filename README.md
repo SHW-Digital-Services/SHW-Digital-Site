@@ -1,6 +1,6 @@
 # SHW Digital Services
 
-Production site: https://shwdigitalservices.site
+Target production domain: https://shwdigitalservices.site
 
 ## Local Development
 
@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Use local development only for editing and testing. Production deployments should use the live domain above and Vercel environment variables.
+Use local development for editing and testing. Production is intended to run on Cloudflare Workers at the target domain above.
 
 ## Production Environment Variables
 
@@ -23,10 +23,17 @@ STRIPE_SECRET_KEY=optional
 BITRIX_WEBHOOK_URL=optional
 ```
 
-## Deploy
+## Deploy to Cloudflare Workers
 
-Deploy through Vercel from the connected Git repository, or run:
+Install dependencies and deploy the Cloudflare Worker:
 
 ```bash
-vercel deploy --prod
+npm install
+npm run build:vinext
+npx cf auth login
+npm run deploy:vinext
 ```
+
+The site uses Cloudflare Workers Cache for edge response caching and does not require an R2 bucket. Set `CLOUDFLARE_ACCOUNT_ID` before deploying (`$env:CLOUDFLARE_ACCOUNT_ID="..."` in PowerShell, or `export CLOUDFLARE_ACCOUNT_ID="..."` in POSIX shells).
+
+Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the build environment. Configure the server secrets (`MAILCHIMP_API_KEY`, `STRIPE_SECRET_KEY`, and `BITRIX_WEBHOOK_URL`, when used) on the Worker in Cloudflare. For local Worker development, use `.dev.vars` (keep it out of version control). Add `shwdigitalservices.site` as a custom domain after its zone is active in the connected Cloudflare account and the registrar points its nameservers to Cloudflare.
