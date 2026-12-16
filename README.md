@@ -40,6 +40,13 @@ npx cf auth login
 npm run deploy:vinext
 ```
 
+For Cloudflare dashboard builds, use these deployment settings:
+
+```text
+Build command: npm run build
+Deploy command: npm run deploy:cloudflare
+```
+
 The site uses Cloudflare Workers Cache for edge response caching and does not require an R2 bucket. Set `CLOUDFLARE_ACCOUNT_ID` before deploying (`$env:CLOUDFLARE_ACCOUNT_ID="..."` in PowerShell, or `export CLOUDFLARE_ACCOUNT_ID="..."` in POSIX shells).
 
 Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in the build environment. Configure the server secrets (`MAILCHIMP_API_KEY`, `STRIPE_SECRET_KEY`, and `BITRIX_WEBHOOK_URL`, when used) on the Worker in Cloudflare. For local Worker development, use `.dev.vars` (keep it out of version control). Add `shwdigitalservices.site` as a custom domain after its zone is active in the connected Cloudflare account and the registrar points its nameservers to Cloudflare.

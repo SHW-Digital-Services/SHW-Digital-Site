@@ -11,6 +11,7 @@
     "build:vinext": "vite build",
     "start:vinext": "vite preview",
     "deploy:vinext": "vinext-cloudflare deploy",
+    "deploy:cloudflare": "vinext-cloudflare deploy --skip-build",
     "deploy": "vinext-cloudflare deploy"
   },
   "dependencies": {
