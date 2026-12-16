@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageShell from "../../PageShell";
-import { getAllKbSlugs, getKbData } from "@/lib/obsidian";
+import { getAllKbSlugs, getKbData } from "@/lib/knowledge-base";
 
 type KbArticle = {
   category?: string;

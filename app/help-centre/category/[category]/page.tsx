@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageShell from "../../../PageShell";
-import { getAllCategorySlugs, getCategoryPageData } from "@/lib/obsidian";
+import { getAllCategorySlugs, getCategoryPageData } from "@/lib/knowledge-base";
 
 type RelatedDocument = {
   category?: string;

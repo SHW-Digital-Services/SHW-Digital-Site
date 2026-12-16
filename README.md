@@ -11,6 +11,12 @@ npm run dev
 
 Use local development for editing and testing. Production is intended to run on Cloudflare Workers at the target domain above.
 
+## Editing Help Centre content
+
+Help Centre pages are plain Markdown files kept in the `KnowledgeBase` folder and versioned with the website in Git. Obsidian is not required to read or edit them. Open the project in Visual Studio Code, edit a `.md` file under `KnowledgeBase/<category>/`, and save the change. The `title`, `category`, and `published: true` frontmatter fields control how an article appears. Files under `KnowledgeBase/temps/` are templates and are not published.
+
+Preview the changes locally with `npm run dev:vinext`, then deploy them to Cloudflare with `npm run deploy:vinext`. Commit changes to Git to keep the article history and a recoverable copy.
+
 ## Production Environment Variables
 
 ```env

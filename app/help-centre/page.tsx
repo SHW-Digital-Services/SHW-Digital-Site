@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PageShell from "../PageShell";
-import { getAllKbDocuments, getCategoryPageData } from "@/lib/obsidian";
+import { getAllKbDocuments, getCategoryPageData } from "@/lib/knowledge-base";
 
 type KbDocument = {
   category: string;
@@ -55,7 +55,7 @@ export default async function HelpCentrePage() {
           ))}
         </div>
       ) : (
-        <p style={{ color: "#BCA7DA", lineHeight: 1.75 }}>Knowledge base categories will appear here once published notes are added to the Obsidian vault.</p>
+        <p style={{ color: "#BCA7DA", lineHeight: 1.75 }}>There are no published Help Centre articles yet.</p>
       )}
     </PageShell>
   );
